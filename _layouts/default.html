@@ -139,7 +139,7 @@
       {% endif %}
     {% endif %}
 
-    <img src="https://raw.githubusercontent.com/Plebware/pleb-theme/main/assets/images/{{ banner_name }}" alt="{{ site.title }} Banner" loading="eager" decoding="async">
+    <img src="{% if site.baseurl == '/otto' %}https://raw.githubusercontent.com/Plebware/otto/main/assets/images/otto-banner.webp{% else %}https://raw.githubusercontent.com/Plebware/pleb-theme/main/assets/images/{{ banner_name }}{% endif %}" alt="{{ site.title }} Banner" loading="eager" decoding="async">
   </div>
 
   <!-- ============================================================ -->
