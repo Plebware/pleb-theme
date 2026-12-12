@@ -20,6 +20,9 @@
   <!-- Styles -->
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/readable-mobile.css' | relative_url }}">
+  {% if site.baseurl != "" %}
+  <link rel="stylesheet" href="{{ '/assets/css/editorial-preview.css' | relative_url }}">
+  {% endif %}
   <link rel="alternate" type="application/rss+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | relative_url }}">
 
   <!-- Favicon -->
@@ -156,16 +159,19 @@
 <!-- ============================================================ -->
 <footer>
   <div class="footer-buttons">
-    <a id="plebware-return-link" href="/all-posts/" class="footer-btn">↩ Return to the article I came from</a>
-    <a href="/search/" class="footer-btn">🔎 Search</a>
-    <a href="/" class="footer-btn">🏠 Home (Everyday)</a>
-    <a href="/all-posts/" class="footer-btn">📚 All Articles</a>
-    <a href="/about/manifesto/" class="footer-btn">📜 Founding Manifesto</a>
+    <a id="plebware-return-link" href="https://plebware.github.io/all-posts/" class="footer-btn">↩ Return to the page I came from</a>
+    <a href="https://plebware.github.io/search/" class="footer-btn">🔎 Search</a>
+    <a href="https://plebware.github.io/" class="footer-btn">🏠 PlebWare Home</a>
+    <a href="https://plebware.github.io/all-posts/" class="footer-btn">📚 All Articles</a>
+    <a href="https://plebware.github.io/about/manifesto/" class="footer-btn">📜 Founding Manifesto</a>
+    {% if site.baseurl != "" %}
+    <a href="{{ '/' | relative_url }}" class="footer-btn">🏠 {{ site.short_title | default: site.title | escape }} Home</a>
+    {% endif %}
   </div>
   <div align="center">
-  <img src="https://img.shields.io/github/last-commit/plebware/plebware.github.io" alt="Last Commit">
-  <img src="https://img.shields.io/github/deployments/plebware/plebware.github.io/github-pages" alt="Deployment Status">
-</div>
+    <img src="https://img.shields.io/github/last-commit/plebware/plebware.github.io" alt="Latest PlebWare repository commit">
+    <img src="https://img.shields.io/github/deployments/plebware/plebware.github.io/github-pages" alt="PlebWare deployment status">
+  </div>
   <div class="footer-text">
     <p>Plebware · Technology should remain connected to humanity.</p>
     <p>Otto · The Keyboard Is Mightier Than The Pen.</p>
@@ -178,8 +184,8 @@
     <p>You haven't visited another PlebWare page in this tab yet. If you arrived from Google or opened this page directly, there may be no earlier page to return to.</p>
     <p>You can keep exploring from here:</p>
     <div class="plebware-return-actions">
-      <a href="/search/" class="footer-btn">🔎 Search PlebWare</a>
-      <a href="/all-posts/" class="footer-btn">📚 Browse All Articles</a>
+      <a href="https://plebware.github.io/search/" class="footer-btn">🔎 Search PlebWare</a>
+      <a href="https://plebware.github.io/all-posts/" class="footer-btn">📚 Browse All Articles</a>
       <button type="button" class="plebware-dialog-close">Stay on this page</button>
     </div>
   </dialog>
