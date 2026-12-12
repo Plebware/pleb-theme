@@ -36,29 +36,36 @@
       {% elsif page.url contains '/accounting/' %}{% assign section_name = 'Accounting' %}{% assign section_slug = 'accounting' %}
       {% elsif page.url contains '/leisure/' %}{% assign section_name = 'Leisure' %}{% assign section_slug = 'leisure' %}
       {% endif %}
+    {% else %}
+      {% assign section_name = site.project_section_name | default: site.short_title | default: site.title %}
+      {% assign section_slug = site.project_section_slug %}
+      <a class="project-home-link" href="{{ '/' | relative_url }}">🏠 {{ site.short_title | default: site.title | escape }} Home</a>
+    {% endif %}
 
-      <button class="secondary-nav-toggle" type="button" aria-expanded="false" aria-controls="secondary-navigation" data-section-name="{{ section_name }}">
+    {% if section_slug %}
+      <button class="secondary-nav-toggle" type="button" aria-expanded="false" aria-controls="secondary-navigation" data-section-name="{{ section_name | escape }}">
         ☰ {{ section_name }} Sections
       </button>
       <div id="secondary-navigation" class="secondary-navigation-panel" hidden>
         {% assign subcategory_count = 0 %}
         <ul class="secondary-nav">
-          <li class="master-section-link"><a href="https://plebware.github.io/{{ section_slug | append: '/' }}">🏠 {{ section_name }} Home</a></li>
+          {% if site.baseurl == "" %}
+            <li class="master-section-link"><a href="https://plebware.github.io/{{ section_slug | append: '/' }}">🏠 {{ section_name }} Home</a></li>
+          {% else %}
+            <li class="master-section-link"><a href="{{ '/' | relative_url }}">🏠 {{ section_name }} Home</a></li>
+          {% endif %}
           {% assign subcategory_pages = site.pages | sort_natural: 'title' %}
           {% for subpage in subcategory_pages %}
             {% assign path_parts = subpage.path | split: '/' %}
             {% if path_parts[0] == section_slug and path_parts.size == 3 and path_parts[2] == 'index.md' %}
               {% assign subcategory_count = subcategory_count | plus: 1 %}
-              <li><a href="{{ subpage.url | absolute_url }}"><span class="secondary-nav-title">{{ subpage.title | default: subpage.url }}</span>{% if subpage.description %}<span class="secondary-nav-description">{{ subpage.description }}</span>{% endif %}</a></li>
+              <li><a href="{{ subpage.url | relative_url }}"><span class="secondary-nav-title">{{ subpage.title | default: subpage.url }}</span>{% if subpage.description %}<span class="secondary-nav-description">{{ subpage.description }}</span>{% endif %}</a></li>
             {% endif %}
           {% endfor %}
           {% if subcategory_count == 0 %}<li class="secondary-nav-empty">No subcategories published yet.</li>{% endif %}
         </ul>
       </div>
-    {% else %}
-      <a class="project-home-link" href="{{ '/' | relative_url }}">🏠 {{ site.short_title | default: site.title | escape }} Home</a>
     {% endif %}
-
     <div class="nav-separator"></div>
     <ul class="systems-links" aria-label="PlebWare ecosystem projects">
       <li><span class="nav-label">⚙️ PlebWare Ecosystem</span></li>
@@ -69,7 +76,6 @@
     </ul>
   </div>
 
-  {% if site.baseurl == "" %}
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       var toggle = document.querySelector('.secondary-nav-toggle');
@@ -90,5 +96,4 @@
       });
     });
   </script>
-  {% endif %}
 </nav>

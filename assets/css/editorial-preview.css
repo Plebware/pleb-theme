@@ -892,3 +892,25 @@ main .content img {
 }
 .top-nav .project-home-link:hover,
 .top-nav .project-home-link:focus-visible { border-color: var(--brand); }
+
+
+/* Project identities: each archive shares the same Ecco components but keeps its own colour. */
+body.project-plebmachine { --brand: #c62828; --link: #c62828; --link-hover: #8e1717; }
+body.project-plebcircle { --brand: #7c3aed; --link: #7c3aed; --link-hover: #5b21b6; }
+body.project-othello { --brand: #21834b; --link: #21834b; --link-hover: #14532d; }
+body.project-juelz { --brand: #2563eb; --link: #2563eb; --link-hover: #1e40af; }
+
+body.project-plebmachine .pw-home { --pw-accent: #c62828; --pw-accent-dark: #8e1717; --pw-soft: #fbeeee; --pw-line: #edcaca; }
+body.project-plebcircle .pw-home { --pw-accent: #7c3aed; --pw-accent-dark: #5b21b6; --pw-soft: #f3edff; --pw-line: #d9c9fa; }
+body.project-othello .pw-home { --pw-accent: #21834b; --pw-accent-dark: #14532d; --pw-soft: #edf7f0; --pw-line: #c8e3d0; }
+body.project-juelz .pw-home { --pw-accent: #2563eb; --pw-accent-dark: #1e40af; --pw-soft: #edf3ff; --pw-line: #cbdaf9; }
+
+body.dark-theme.project-plebmachine .pw-home { --pw-accent: #ff8585; --pw-accent-dark: #ffc0c0; --pw-soft: #301c1c; --pw-line: #694040; }
+body.dark-theme.project-plebcircle .pw-home { --pw-accent: #c4a5ff; --pw-accent-dark: #e0d0ff; --pw-soft: #271d3a; --pw-line: #51406e; }
+body.dark-theme.project-othello .pw-home { --pw-accent: #83d9a2; --pw-accent-dark: #b6efc8; --pw-soft: #192c20; --pw-line: #385b43; }
+body.dark-theme.project-juelz .pw-home { --pw-accent: #91b5ff; --pw-accent-dark: #c1d5ff; --pw-soft: #19253b; --pw-line: #3d5277; }
+
+body.dark-theme.project-plebmachine { --brand: #ff8585; --link: #ffaaaa; --link-hover: #ffd0d0; }
+body.dark-theme.project-plebcircle { --brand: #c4a5ff; --link: #d3bcff; --link-hover: #eee4ff; }
+body.dark-theme.project-othello { --brand: #83d9a2; --link: #a5e9ba; --link-hover: #d2f6dc; }
+body.dark-theme.project-juelz { --brand: #91b5ff; --link: #abc7ff; --link-hover: #d4e2ff; }

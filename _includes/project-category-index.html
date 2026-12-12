@@ -1,0 +1,39 @@
+{% comment %}
+  Shared project archive directory.
+  Lists the immediate subject landing pages beneath the supplied project section
+  and shows the newest posts filed in each subject.
+  Usage: {% include project-category-index.html section_slug="machine" %}
+{% endcomment %}
+{% assign section_slug = include.section_slug %}
+{% assign section_prefix = section_slug | append: '/' %}
+{% assign subcategory_pages = site.pages | sort: 'title' %}
+<div class="pw-category-directory" data-category="{{ section_slug }}">
+  <div class="pw-category-grid">
+    {% for subpage in subcategory_pages %}
+      {% assign path_parts = subpage.path | split: '/' %}
+      {% if path_parts[0] == section_slug and path_parts.size == 3 and path_parts[2] == 'index.md' %}
+        {% assign subcategory_path = subpage.path | remove: '/index.md' | append: '/' %}
+        {% assign subcategory_posts = '' | split: '' %}
+        {% for post in site.posts %}
+          {% if post.path contains subcategory_path %}
+            {% assign subcategory_posts = subcategory_posts | push: post %}
+          {% endif %}
+        {% endfor %}
+        {% assign subcategory_posts = subcategory_posts | sort: 'date' | reverse %}
+        <article class="pw-category-card">
+          <h2 class="pw-category-title"><a href="{{ subpage.url | relative_url }}">{{ subpage.title | default: path_parts[1] | escape }}</a></h2>
+          {% if subcategory_posts.size > 0 %}
+            <ul class="pw-category-articles">
+              {% for post in subcategory_posts limit: 3 %}
+                <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%d %b %Y" }}</time></li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p class="pw-category-empty">This subject is ready for its first articles.</p>
+          {% endif %}
+          <a class="pw-category-browse" href="{{ subpage.url | relative_url }}">Explore this subject <span aria-hidden="true">→</span></a>
+        </article>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
