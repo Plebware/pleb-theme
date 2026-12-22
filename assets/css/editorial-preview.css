@@ -928,3 +928,27 @@ body.dark-theme.project-plebmachine { --brand: #ff8585; --link: #ffaaaa; --link-
 body.dark-theme.project-plebcircle { --brand: #c4a5ff; --link: #d3bcff; --link-hover: #eee4ff; }
 body.dark-theme.project-othello { --brand: #83d9a2; --link: #a5e9ba; --link-hover: #d2f6dc; }
 body.dark-theme.project-juelz { --brand: #91b5ff; --link: #abc7ff; --link-hover: #d4e2ff; }
+
+
+/* Keep navigation item titles and descriptions visually distinct. */
+.top-nav .secondary-navigation-panel .secondary-nav-title,
+.top-nav .secondary-navigation-panel .secondary-nav-description {
+  display: block;
+}
+.top-nav .secondary-navigation-panel .secondary-nav-title {
+  font-weight: 700;
+}
+.top-nav .secondary-navigation-panel .secondary-nav-description {
+  margin-top: 0.18rem;
+  font-size: 0.86em;
+  line-height: 1.35;
+  opacity: 0.82;
+}
+.top-nav .secondary-navigation-panel .secondary-nav-featured {
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0.35rem;
+  padding-bottom: 0.35rem;
+}
+.top-nav .secondary-navigation-panel .secondary-nav-featured .secondary-nav-title {
+  font-weight: 800;
+}
