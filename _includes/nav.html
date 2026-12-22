@@ -54,12 +54,23 @@
           {% else %}
             <li class="master-section-link"><a href="{{ '/' | relative_url }}">🏠 {{ section_name }} Home</a></li>
           {% endif %}
+          {% if section_slug == 'author' %}
+            <li class="secondary-nav-featured">
+              <a href="{{ '/author/scrutator-umbrae/' | relative_url }}">
+                <span class="secondary-nav-title">🔍 Scrutator Umbrae — Examiner of Shadows.</span>
+                <span class="secondary-nav-description">The Ghost Conspirator · See. Reconsider. Understand.</span>
+              </a>
+            </li>
+            {% assign subcategory_count = subcategory_count | plus: 1 %}
+          {% endif %}
           {% assign subcategory_pages = site.pages | sort_natural: 'title' %}
           {% for subpage in subcategory_pages %}
             {% assign path_parts = subpage.path | split: '/' %}
             {% if path_parts[0] == section_slug and path_parts.size == 3 and path_parts[2] == 'index.md' %}
-              {% assign subcategory_count = subcategory_count | plus: 1 %}
-              <li><a href="{{ subpage.url | relative_url }}"><span class="secondary-nav-title">{{ subpage.title | default: subpage.url }}</span>{% if subpage.description %}<span class="secondary-nav-description">{{ subpage.description }}</span>{% endif %}</a></li>
+              {% unless section_slug == 'author' and path_parts[1] == 'scrutator-umbrae' %}
+                {% assign subcategory_count = subcategory_count | plus: 1 %}
+                <li><a href="{{ subpage.url | relative_url }}"><span class="secondary-nav-title">{{ subpage.title | default: subpage.url }}</span>{% if subpage.description %}<span class="secondary-nav-description">{{ subpage.description }}</span>{% endif %}</a></li>
+              {% endunless %}
             {% endif %}
           {% endfor %}
           {% if subcategory_count == 0 %}<li class="secondary-nav-empty">No subcategories published yet.</li>{% endif %}
